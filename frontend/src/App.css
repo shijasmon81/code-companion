@@ -1,0 +1,128 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #0d1117;
+  color: #f0f6fc;
+  overflow: hidden; /* Prevent scrollbars */
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+
+.header {
+  padding: 1rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  letter-spacing: 1px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #58a6ff, #8b949e, #d2a8ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 0px 8px rgba(88, 166, 255, 0.4);
+}
+
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+/* Editor Section */
+.editor-section {
+  flex: 1;
+  min-width: 50%;
+  border-right: 1px solid #30363d;
+}
+
+/* Output Section */
+.output-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-select, .analyze-btn {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.task-select {
+  background: #161b22;
+  color: #f0f6fc;
+}
+
+.analyze-btn {
+  background: #238636;
+  color: white;
+  transition: 0.2s;
+}
+.analyze-btn:hover {
+  background: #2ea043;
+}
+
+/* Result */
+.result-box {
+  flex: 1;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.result-box pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Responsive (stacked on small screens) */
+@media (max-width: 900px) {
+  .main {
+    flex-direction: column;
+  }
+  .editor-section {
+    min-height: 40%;
+    border-right: none;
+    border-bottom: 1px solid #30363d;
+  }
+}
+
+/* Loading spinner text */
+.loading-spinner {
+  color: #58a6ff;
+  font-style: italic;
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+}
